@@ -1,101 +1,94 @@
-# **ANALISIS SEGMENTASI PASAR MOBIL BMW DENGAN METODE HIERARCHICAL CLUSTERING UNTUK STRATEGI PEMASARAN BERDASARKAN HARGA, TAHUN PRODUKSI, DAN JARAK TEMPUH**
+# BMW Market Segmentation — Hierarchical Clustering
 
-## **Deskripsi Proyek**
+Proyek akademik Kelompok 2 yang mengeksplorasi segmentasi produk BMW menggunakan hierarchical clustering. Analisis mengelompokkan karakteristik mobil pada dataset historis, kemudian mengevaluasi apakah hasil pengelompokan dapat mendukung eksplorasi keputusan pemasaran.
 
-Proyek ini bertujuan untuk melakukan analisis segmentasi pasar mobil BMW menggunakan metode **Hierarchical Clustering** berdasarkan tiga variabel utama: **tahun produksi**, **harga**, dan **ukuran mesin (sebagai proksi performa mesin)**. Dataset yang digunakan adalah **BMW Worldwide Sales Records (2010-2024)**, yang diperoleh dari platform Kaggle.
+## Hasil utama
 
-Hasil dari segmentasi ini diharapkan dapat memberikan wawasan tentang bagaimana BMW dapat lebih memahami pasar mobil mereka dan merancang strategi pemasaran yang lebih efektif berdasarkan karakteristik produk dan preferensi konsumen.
+| Metrik | Hasil notebook |
+| --- | --- |
+| Data observasi | 50.000 baris |
+| Periode dataset | 2010–2024 |
+| Variabel clustering | 4 |
+| Metode | Agglomerative hierarchical clustering, Ward linkage |
+| Jumlah kluster yang ditetapkan | 4 |
+| Silhouette score | **0,125** |
 
-## **Tujuan**
+Skor silhouette yang rendah menunjukkan bahwa pemisahan antar kluster relatif lemah. Empat kluster adalah pilihan eksplorasi pada notebook, bukan jumlah kluster optimal yang telah terbukti. Hasil ini tidak dapat digunakan secara langsung untuk menyimpulkan preferensi pelanggan atau keberhasilan strategi pemasaran.
 
-* Menganalisis segmentasi mobil BMW dengan menggunakan metode **Hierarchical Clustering**.
-* Mengidentifikasi jumlah kluster optimal yang dapat merepresentasikan segmen pasar mobil BMW.
-* Memberikan interpretasi tentang karakteristik masing-masing kluster dan bagaimana hasil tersebut dapat digunakan untuk mendukung keputusan bisnis.
+## Visualisasi hasil
 
-## **Fitur dan Variabel Utama**
+Gambar berikut diekstrak langsung dari output notebook yang tersimpan di repository, bukan hasil simulasi atau analisis baru.
 
-* **Year**: Tahun produksi model mobil.
-* **Price_USD**: Harga mobil dalam USD.
-* **Engine_Size_L**: Ukuran mesin dalam liter (sebagai proksi untuk performa mesin).
-* **Mileage_KM**: Jarak tempuh mobil (km).
-* **Sales_Volume**: Volume penjualan mobil.
+### Perbandingan harga antar kluster
 
-## **Metodologi**
+![Boxplot harga mobil BMW berdasarkan empat kluster](docs/showcase/price-by-cluster.png)
 
-Proyek ini menggunakan teknik **Hierarchical Clustering** untuk mengelompokkan mobil BMW berdasarkan kemiripan dalam hal harga, tahun produksi, dan ukuran mesin. Algoritma yang digunakan adalah **Agglomerative Hierarchical Clustering** dengan metode **Ward's linkage**, yang bertujuan untuk meminimalkan peningkatan varians antar kluster saat penggabungan.
+Kluster 1 terlihat memiliki median harga yang lebih tinggi, sedangkan distribusi harga kluster 2 dan 3 saling tumpang tindih. Harga saja tidak cukup untuk memvalidasi segmentasi.
 
-### **Tahapan Analisis:**
+### Hierarki pengelompokan
 
-1. **Pengumpulan Data**: Mengunduh dataset dari Kaggle.
-2. **Pra-pemrosesan Data**: Membersihkan data, menghilangkan nilai yang hilang, dan melakukan normalisasi untuk memastikan skala variabel yang seragam.
-3. **Clustering**: Menghitung jarak antar data, membuat linkage matrix, dan membangun dendrogram untuk menentukan jumlah kluster optimal.
-4. **Evaluasi Model**: Menggunakan **Silhouette Score** untuk mengevaluasi sejauh mana kluster yang terbentuk saling terpisah dengan baik.
-5. **Interpretasi dan Implikasi Bisnis**: Menginterpretasikan karakteristik tiap kluster untuk merumuskan strategi pemasaran yang tepat.
+![Dendrogram hierarchical clustering BMW](docs/showcase/dendrogram.png)
 
-## **Struktur File**
+Dendrogram memperlihatkan penggabungan bertahap menggunakan Ward linkage. Karena seluruh 50.000 observasi ditampilkan pada output asli, label sampel pada sumbu horizontal sangat padat.
 
+### Korelasi variabel
+
+![Heatmap korelasi empat variabel clustering](docs/showcase/correlation.png)
+
+Korelasi linear berpasangan dalam output ini mendekati nol. Hal tersebut bukan bukti bahwa fitur tidak berguna bagi clustering, tetapi perlu dipertimbangkan bersama evaluasi pemisahan kluster.
+
+## Metodologi
+
+```mermaid
+flowchart LR
+    A["CSV BMW: 50,000 rows"] --> B["Select 4 numeric features"]
+    B --> C["Drop missing values"]
+    C --> D["StandardScaler"]
+    D --> E["Ward linkage"]
+    E --> F["Dendrogram and 4 clusters"]
+    F --> G["Visualization and silhouette score"]
 ```
-/Segmentasi_Pasar_BMW/
-│
-├── README.md                # File ini
-├── BMW_Segmentasi.ipynb     # Jupyter Notebook yang berisi kode analisis
-└── data/
-    └── bmw_sales_data.csv   # Dataset yang digunakan (dataset CSV)
-```
 
-## **Persyaratan**
+Variabel yang benar-benar digunakan dalam notebook:
 
-Untuk menjalankan Jupyter Notebook ini, Anda memerlukan beberapa **perpustakaan Python** berikut:
+| Variabel | Makna |
+| --- | --- |
+| `Year` | Tahun produksi |
+| `Price_USD` | Harga dalam USD |
+| `Engine_Size_L` | Ukuran mesin dalam liter |
+| `Mileage_KM` | Jarak tempuh dalam kilometer |
 
-* **pandas**: Untuk manipulasi dan analisis data.
-* **numpy**: Untuk perhitungan numerik.
-* **matplotlib**: Untuk visualisasi data.
-* **seaborn**: Untuk visualisasi grafik statistik.
-* **scipy**: Untuk perhitungan linkage matrix dan clustering.
-* **scikit-learn**: Untuk evaluasi model dan validasi metrik.
+Notebook menggunakan `StandardScaler` untuk menyetarakan skala fitur, `scipy.cluster.hierarchy.linkage(..., method='ward')` untuk membangun hierarki, dan `fcluster(Z, 4, criterion='maxclust')` untuk menghasilkan label. `silhouette_score` kemudian dihitung pada data yang sudah distandardisasi. Volume penjualan tidak dipakai sebagai fitur clustering.
 
-### **Instalasi**
+## Reproduksi analisis
 
-Untuk menginstal dependensi yang diperlukan, Anda bisa menggunakan **pip** atau **conda**. Berikut adalah cara untuk menginstal semua dependensi yang diperlukan menggunakan **pip**:
+- [Notebook analisis](Hierarchical_Clustering_Kelompok_2.ipynb)
+- [Dataset CSV](BMW%20sales%20data%20%282010-2024%29%20%281%29.csv)
 
 ```bash
-pip install pandas numpy matplotlib seaborn scipy scikit-learn
+git clone https://github.com/Articial/Hierarchy-Clustering-Kelompok-2.git
+cd Hierarchy-Clustering-Kelompok-2
+python -m venv .venv
+source .venv/bin/activate
+pip install jupyter pandas numpy matplotlib seaborn scipy scikit-learn
+jupyter notebook Hierarchical_Clustering_Kelompok_2.ipynb
 ```
 
-Atau, jika Anda menggunakan **Anaconda**:
+Jalankan sel secara berurutan. Perhitungan Ward linkage dan silhouette pada 50.000 baris membutuhkan memori dan waktu komputasi yang cukup besar. Output yang tersimpan dapat dipelajari langsung tanpa menjalankan ulang seluruh analisis.
 
-```bash
-conda install pandas numpy matplotlib seaborn scipy scikit-learn
-```
+## Pengembangan berikutnya
 
-## **Instruksi Penggunaan**
+- Bandingkan skor untuk beberapa pilihan jumlah kluster.
+- Periksa stabilitas segmen melalui analisis sensitivitas atau subsampling.
+- Buat profil kluster dalam satuan asli dan validasi interpretasinya sebelum merumuskan keputusan pemasaran.
+- Evaluasi kualitas serta representativitas dataset; tidak ada validasi eksternal dalam notebook ini.
 
-1. **Unduh atau Kloning Repository**:
-   Untuk mulai bekerja dengan file ini, Anda dapat mengunduh atau mengkloning repository ini ke mesin lokal Anda.
+## Referensi
 
-   ```bash
-   git clone https://github.com/username/repository-name.git
-   ```
-
-2. **Jalankan Jupyter Notebook**:
-   Setelah mengunduh file dan menginstal dependensi yang diperlukan, buka terminal dan navigasikan ke direktori tempat file berada, kemudian jalankan Jupyter Notebook:
-
-   ```bash
-   jupyter notebook
-   ```
-
-3. **Eksekusi Notebook**:
-   Buka file `BMW_Segmentasi.ipynb` dalam Jupyter Notebook, dan jalankan setiap sel untuk melakukan analisis. Anda dapat melihat visualisasi dendrogram, interpretasi kluster, dan hasil analisis lainnya sepanjang notebook.
-
-4. **Hasil Analisis**:
-   Setelah menjalankan notebook, Anda akan melihat hasil segmentasi mobil BMW dalam bentuk **5 kluster** yang masing-masing mewakili segmen pasar dengan karakteristik yang berbeda. Anda juga akan mendapatkan rekomendasi strategis untuk pemasaran, harga, dan diferensiasi produk berdasarkan hasil analisis kluster.
-
-## **Referensi**
-
-1. Kaggle. (2024). BMW Worldwide Sales Records (2010-2024). Retrieved from [https://www.kaggle.com/code/mohamedzayton/used-car-data-set-bmw](https://www.kaggle.com/code/mohamedzayton/used-car-data-set-bmw)
-2. Ward, J. H. (1963). Hierarchical Grouping to Optimize an Objective Function. *Journal of the American Statistical Association*, 58(301), 236-244.
+1. Kaggle. BMW Worldwide Sales Records (2010–2024), [referensi dataset dalam README sebelumnya](https://www.kaggle.com/code/mohamedzayton/used-car-data-set-bmw).
+2. Ward, J. H. (1963). Hierarchical Grouping to Optimize an Objective Function. *Journal of the American Statistical Association*, 58(301), 236–244.
 3. Han, J., Kamber, M., & Pei, J. (2012). *Data Mining: Concepts and Techniques* (3rd ed.). Elsevier.
 
-## **Lisensi**
+## Lisensi
 
-Proyek ini dilisensikan di bawah [Lisensi MIT](https://opensource.org/licenses/MIT).
+README sebelumnya menyatakan [Lisensi MIT](https://opensource.org/licenses/MIT). Ketentuan penggunaan dataset pihak ketiga mengikuti sumber datasetnya.
