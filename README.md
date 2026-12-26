@@ -1,4 +1,6 @@
-# **ANALISIS SEGMENTASI PASAR MOBIL BMW DENGAN METODE HIERARCHICAL CLUSTERING UNTUK STRATEGI PEMASARAN BERDASARKAN HARGA, TAHUN PRODUKSI, DAN JARAK TEMPUH**
+# BMW Market Segmentation — Hierarchical Clustering
+
+Proyek akademik Kelompok 2 untuk mengeksplorasi segmentasi produk BMW melalui analisis data penjualan historis dan hierarchical clustering. Notebook menghubungkan hasil pengelompokan statistik dengan interpretasi strategi pemasaran.
 
 ## **Deskripsi Proyek**
 
@@ -34,13 +36,10 @@ Proyek ini menggunakan teknik **Hierarchical Clustering** untuk mengelompokkan m
 
 ## **Struktur File**
 
-```
-/Segmentasi_Pasar_BMW/
-│
-├── README.md                # File ini
-├── BMW_Segmentasi.ipynb     # Jupyter Notebook yang berisi kode analisis
-└── data/
-    └── bmw_sales_data.csv   # Dataset yang digunakan (dataset CSV)
+```text
+├── README.md
+├── Hierarchical_Clustering_Kelompok_2.ipynb
+└── BMW sales data (2010-2024) (1).csv
 ```
 
 ## **Persyaratan**
@@ -74,7 +73,7 @@ conda install pandas numpy matplotlib seaborn scipy scikit-learn
    Untuk mulai bekerja dengan file ini, Anda dapat mengunduh atau mengkloning repository ini ke mesin lokal Anda.
 
    ```bash
-   git clone https://github.com/username/repository-name.git
+   git clone https://github.com/Articial/Hierarchy-Clustering-Kelompok-2.git
    ```
 
 2. **Jalankan Jupyter Notebook**:
@@ -85,7 +84,7 @@ conda install pandas numpy matplotlib seaborn scipy scikit-learn
    ```
 
 3. **Eksekusi Notebook**:
-   Buka file `BMW_Segmentasi.ipynb` dalam Jupyter Notebook, dan jalankan setiap sel untuk melakukan analisis. Anda dapat melihat visualisasi dendrogram, interpretasi kluster, dan hasil analisis lainnya sepanjang notebook.
+   Buka file `Hierarchical_Clustering_Kelompok_2.ipynb` dalam Jupyter Notebook, dan jalankan setiap sel untuk melakukan analisis. Anda dapat melihat visualisasi dendrogram, interpretasi kluster, dan hasil analisis lainnya sepanjang notebook.
 
 4. **Hasil Analisis**:
    Setelah menjalankan notebook, Anda akan melihat hasil segmentasi mobil BMW dalam bentuk **5 kluster** yang masing-masing mewakili segmen pasar dengan karakteristik yang berbeda. Anda juga akan mendapatkan rekomendasi strategis untuk pemasaran, harga, dan diferensiasi produk berdasarkan hasil analisis kluster.
